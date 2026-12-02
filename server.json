@@ -10,7 +10,7 @@
    "transport": {
     "type": "stdio"
    },
-   "version": "0.2.0"
+   "version": "0.2.1"
   }
  ],
  "repository": {
@@ -18,6 +18,6 @@
   "url": "https://github.com/joshuajdawg0350/jdawgs-mcp"
  },
  "title": "J-Dawgs AI Tool Store & Human Hands \u2014 Catalog MCP",
- "version": "0.2.0",
+ "version": "0.2.1",
  "websiteUrl": "https://jdawgsindustries.com/ai-tool-store.html"
 }
