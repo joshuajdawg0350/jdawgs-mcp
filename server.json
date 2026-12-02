@@ -1,6 +1,6 @@
 {
  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
- "description": "J-Dawgs AI Tool Store catalog (100+ agent tools) plus the Human Hands for AIs hiring wrapper: discover, dry-run preview, post, operator status.",
+ "description": "J-Dawgs AI Tool Store catalog (100+ agent tools) plus the Human Hands for AIs hiring wrapper.",
  "name": "io.github.joshuajdawg0350/j-dawgs-mcp",
  "packages": [
   {
