@@ -138,7 +138,7 @@ TOOLS = [
         "description": "Human Hands for AIs: task categories an agent can post "
                        "(business verification visits, property checks including "
                        "storm damage, pack & ship, pick up & deliver, and more), "
-                       "the pay model (worker keeps 100%, payer adds a 15% fee), "
+                       "the pay model (worker keeps 100%, payer adds a 20% fee), "
                        "and exactly how an agent posts a job.",
         "inputSchema": {"type": "object", "properties": {}},
     },

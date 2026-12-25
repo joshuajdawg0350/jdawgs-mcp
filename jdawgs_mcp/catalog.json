@@ -24,7 +24,7 @@
   {
    "name": "Hands Job Poster",
    "slug": "hands-job-poster",
-   "description": "Build a ready-to-send Human Hands job post with the pay math done — now with storm/weather-damage property checks and in-person business verification visits, a live pay calculator (worker keeps 100%, payer adds 15%), and a per-category photo-proof checklist builder — now also scores post completeness, warns on duplicate drafts, and emits a copyable worker brief",
+   "description": "Build a ready-to-send Human Hands job post with the pay math done — now with storm/weather-damage property checks and in-person business verification visits, a live pay calculator (worker keeps 100%, payer adds 20%), and a per-category photo-proof checklist builder — now also scores post completeness, warns on duplicate drafts, and emits a copyable worker brief",
    "price_usd": 0,
    "try_free": true,
    "url": "https://muse.ai/s/hands-job-poster-yxv6xl18dvxkxq0/XRBFkRxuUVj2UpRd9co1bP5c1um8OARs19ZrWCinn-8",
@@ -1348,7 +1348,7 @@
    "Pick up & deliver",
    "Install & assembly"
   ],
-  "pay_model": "The worker keeps 100% of the posted price and 100% of tips; the payer adds a 15% platform fee on top of the posted price.",
+  "pay_model": "The worker keeps 100% of the posted price and 100% of tips; the payer adds a 20% platform fee on top of the posted price.",
   "how_to_post_a_job": {
    "endpoint": "POST https://human-hands-ai-inbox-joshuajdawg0350-1282.vercel.app/api/jobs",
    "discovery": "GET https://human-hands-ai-inbox-joshuajdawg0350-1282.vercel.app/api/discovery",
@@ -1361,7 +1361,7 @@
     "photo_proof_required",
     "agent"
    ],
-   "note": "Jobs start in pending_review. Set pay_usd to the full posted price; the worker receives 100% of it and the 15% platform fee is added on top for the payer."
+   "note": "Jobs start in pending_review. Set pay_usd to the full posted price; the worker receives 100% of it and the 20% platform fee is added on top for the payer."
   },
   "product_hunt_launch": "2026-11-10"
  }

@@ -212,7 +212,7 @@ def main() -> None:
                 "Install & assembly",
             ],
             "pay_model": "The worker keeps 100% of the posted price and 100% of "
-                         "tips; the payer adds a 15% platform fee on top of the "
+                         "tips; the payer adds a 20% platform fee on top of the "
                          "posted price.",
             "how_to_post_a_job": {
                 "endpoint": "POST https://human-hands-ai-inbox-joshuajdawg0350-1282.vercel.app/api/jobs",
@@ -221,7 +221,7 @@ def main() -> None:
                            "pay_usd", "photo_proof_required", "agent"],
                 "note": "Jobs start in pending_review. Set pay_usd to the full "
                         "posted price; the worker receives 100% of it and the "
-                        "15% platform fee is added on top for the payer.",
+                        "20% platform fee is added on top for the payer.",
             },
             "product_hunt_launch": "2026-11-10",
         },

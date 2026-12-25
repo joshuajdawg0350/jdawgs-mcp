@@ -68,7 +68,7 @@ Register with an MCP client as a stdio server, e.g.:
 | `get_bundles` | Everything Stack ($19.99), Unlimited Pass ($99.99 one-time), themed stacks |
 | `human_hands_info` | Human Hands categories, pay model, and how an agent posts a job (offline snapshot) |
 | `human_hands_discover` | Fetch the LIVE Human Hands discovery contract (GET /api/discovery) |
-| `human_hands_preview_job` | Dry-run a job post locally: contract validation + totals (worker pay, 15% payer fee, payer total). Nothing is submitted |
+| `human_hands_preview_job` | Dry-run a job post locally: contract validation + totals (worker pay, 20% payer fee, payer total). Nothing is submitted |
 | `human_hands_post_job` | Post a real job (POST /api/jobs) into the moderated queue; `dry_run=true` previews instead |
 | `human_hands_job_status` | Operator-only job lookup (GET /api/jobs/{id}); needs `HUMAN_HANDS_FEED_TOKEN` in the environment — there is no public status endpoint for posters |
 

@@ -91,21 +91,21 @@ expect_errors(no_agent, "missing required field: agent",
               "a missing agent (wrapper requires it for payer follow-up)")
 
 t = hh.compute_totals(40)
-assert t["worker_pay_usd"] == 40 and t["platform_fee_usd"] == 6 \
-    and t["payer_total_usd"] == 46, t
-passed.append("A totals: $40 posted -> worker $40 + fee $6 = payer $46 "
+assert t["worker_pay_usd"] == 40 and t["platform_fee_usd"] == 8 \
+    and t["payer_total_usd"] == 48, t
+passed.append("A totals: $40 posted -> worker $40 + fee $8 = payer $48 "
               "(the contract's own example)")
 t = hh.compute_totals(33.33)
-assert t["platform_fee_usd"] == 5.0 and t["payer_total_usd"] == 38.33, t
-passed.append("A totals: $33.33 -> fee $5.00 (half-up), total $38.33")
+assert t["platform_fee_usd"] == 6.67 and t["payer_total_usd"] == 40.00, t
+passed.append("A totals: $33.33 -> fee $6.67 (half-up), total $40.00")
 t = hh.compute_totals(10)
-assert t["platform_fee_usd"] == 1.5 and t["payer_total_usd"] == 11.5, t
-passed.append("A totals: $10 -> fee $1.50, total $11.50")
+assert t["platform_fee_usd"] == 2.0 and t["payer_total_usd"] == 12.0, t
+passed.append("A totals: $10 -> fee $2.00, total $12.00")
 
 prev = hh.preview_job(VALID)
 assert prev["valid"] and prev["dry_run"] and prev["submitted"] is False, prev
-assert prev["totals"]["payer_total_usd"] == 46, prev
-passed.append("A preview_job: valid payload previews with $46 total, "
+assert prev["totals"]["payer_total_usd"] == 48, prev
+passed.append("A preview_job: valid payload previews with $48 total, "
               "submitted=False")
 bad_prev = hh.preview_job(dict(VALID, category="Nope"))
 assert bad_prev["valid"] is False and bad_prev["errors"], bad_prev
@@ -116,10 +116,10 @@ STUB_CONTRACT = {
     "service": "Human Hands for AIs — AI job-posting inbox (LOCAL STUB)",
     "version": "stub-1",
     "categories": hh.CATEGORIES,
-    "pay_model": {"worker_percent": 100, "platform_fee_percent": 15,
+    "pay_model": {"worker_percent": 100, "platform_fee_percent": 20,
                   "tips_percent_to_worker": 100,
                   "example": {"pay_usd": 40, "worker_pay_usd": 40,
-                              "platform_fee_usd": 6, "payer_total_usd": 46}},
+                              "platform_fee_usd": 8, "payer_total_usd": 48}},
     "endpoints": {"submit_job": {"method": "POST", "path": "/api/jobs"},
                   "discovery": {"method": "GET", "path": "/api/discovery"}},
 }
@@ -234,9 +234,9 @@ passed.append("B discover: returns the stub contract's real shape "
               "(categories + pay model)")
 
 err, prev = client.call("human_hands_preview_job", VALID)
-assert not err and prev["valid"] and prev["totals"]["payer_total_usd"] == 46, prev
+assert not err and prev["valid"] and prev["totals"]["payer_total_usd"] == 48, prev
 assert StubState.posts == 0, StubState.posts
-passed.append("B preview via MCP: $46 total and the stub received "
+passed.append("B preview via MCP: $48 total and the stub received "
               "ZERO posts (true dry-run)")
 
 err, dry = client.call("human_hands_post_job", dict(VALID, dry_run=True))
@@ -271,9 +271,9 @@ op = McpClient({"HUMAN_HANDS_BASE_URL": STUB_BASE,
                 "HUMAN_HANDS_FEED_TOKEN": "test-feed-token"})
 err, st = op.call("human_hands_job_status", {"job_id": "job-stub-1"})
 assert not err and st["job"]["status"] == "pending_review", st
-assert st["job"]["totals"]["payer_total_usd"] == 46, st
+assert st["job"]["totals"]["payer_total_usd"] == 48, st
 passed.append("B status WITH the operator token: real job returned "
-              "(pending_review, $46 totals)")
+              "(pending_review, $48 totals)")
 op.close()
 stub.shutdown()
 
@@ -284,10 +284,10 @@ assert not err, doc
 contract = doc["contract"]
 assert contract["categories"] == hh.CATEGORIES, contract["categories"]
 ex = contract["pay_model"]["example"]
-assert ex["pay_usd"] == 40 and ex["payer_total_usd"] == 46, ex
+assert ex["pay_usd"] == 40 and ex["payer_total_usd"] == 48, ex
 assert contract["endpoints"]["submit_job"]["path"] == "/api/jobs", contract
 passed.append("C live discovery: real contract fetched read-only — "
-              "categories match the wrapper, $40 -> $46 example confirmed, "
+              "categories match the wrapper, $40 -> $48 example confirmed, "
               "POST /api/jobs present")
 live.close()
 

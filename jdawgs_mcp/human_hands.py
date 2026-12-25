@@ -14,7 +14,7 @@ Wraps the Human Hands AI job-posting inbox API:
 Dry-run / preview is CLIENT-SIDE by design: the live API rejects unknown
 fields, and its published contract has no dry-run flag, so a preview is a
 full local validation of the payload against the contract's submission
-schema plus a locally computed totals split (worker pay, 15% payer fee,
+schema plus a locally computed totals split (worker pay, 20% payer fee,
 payer total). A preview NEVER touches the network.
 
 Configuration (environment):
@@ -45,7 +45,7 @@ CATEGORIES = [
     "Install & assembly",
 ]
 
-FEE_PERCENT = 15
+FEE_PERCENT = 20
 MAX_BODY_CHARS = 32768
 
 # Fields the live contract accepts in a POST /api/jobs body. Anything else
@@ -79,7 +79,7 @@ def feed_token():
 
 def _money(d):
     """Decimal -> int when whole, else float (matches the contract's
-    example style: $40 -> fee 6, total 46)."""
+    example style: $40 -> fee 8, total 48)."""
     if d == d.to_integral_value():
         return int(d)
     return float(d)
@@ -89,7 +89,7 @@ def compute_totals(pay_usd):
     """Worker pay / payer fee / payer total for a posted price.
 
     The worker keeps 100% of the posted price; the payer pays the posted
-    price plus a 15% fee; tips (100% to the worker) are handled at payment
+    price plus a 20% fee; tips (100% to the worker) are handled at payment
     time, not at posting, so they never appear here.
     """
     pay = Decimal(str(pay_usd)).quantize(Decimal("0.01"),
@@ -427,7 +427,7 @@ _JOB_PROPERTIES = {
                                 "object { area, address? }."},
     "pay_usd": {"type": "number", "exclusiveMinimum": 0, "maximum": 10000,
                 "description": "Flat worker pay in USD. The worker keeps "
-                               "100% of it; the payer total adds a 15% fee."},
+                               "100% of it; the payer total adds a 20% fee."},
     "photo_proof_required": {"type": "string", "minLength": 10,
                              "maxLength": 500,
                              "description": "A short description of exactly "
@@ -468,7 +468,7 @@ TOOLS = [
                        "contract (GET /api/discovery): endpoints, the five "
                        "posting categories, the submission schema, and the "
                        "pay model (worker keeps 100% of the posted price, "
-                       "payer adds a 15% fee, tips 100% to the worker).",
+                       "payer adds a 20% fee, tips 100% to the worker).",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
@@ -476,7 +476,7 @@ TOOLS = [
         "description": "DRY-RUN a Human Hands job post without submitting "
                        "anything: the payload is validated locally against "
                        "the live contract's submission schema and the "
-                       "totals are computed (worker pay, 15% payer fee, "
+                       "totals are computed (worker pay, 20% payer fee, "
                        "payer total). The API has no dry-run flag, so this "
                        "preview is entirely client-side and is labeled as "
                        "such.",

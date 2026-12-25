@@ -6,13 +6,14 @@ runs real tool calls and a resource read, and asserts on the results.
 Exit code 0 = all checks passed.
 """
 import json
+import os
 import subprocess
 import sys
 
 proc = subprocess.Popen(
     [sys.executable, "server.py"],
     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
-    cwd="/home/hatch/workspace/mcp/jdawgs-mcp",
+    cwd=os.path.dirname(os.path.abspath(__file__)),
 )
 
 _id = 0
@@ -72,7 +73,6 @@ def call(name, args=None):
 
 
 # 4. store_info (expectations read from the snapshot itself — it grows daily)
-import os
 snap = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    "jdawgs_mcp", "catalog.json")))
 info = call("store_info")
@@ -110,6 +110,7 @@ passed.append("get_bundles ok — Unlimited Pass $99.99, Everything Stack $19.99
 
 # 9. Human Hands
 hh = call("human_hands_info")
+assert "20%" in hh["pay_model"], hh["pay_model"]
 assert any("storm" in c for c in hh["categories"]), hh["categories"]
 assert hh["how_to_post_a_job"]["endpoint"].startswith("POST https://"), hh
 passed.append(f"human_hands_info ok — {len(hh['categories'])} categories incl. "
@@ -128,9 +129,9 @@ man = json.loads(request("resources/read",
                          {"uri": "jdawgs://human-hands-manifest"})
                  ["contents"][0]["text"])
 assert man["service"] == "Human Hands for AIs", man
-assert man["pay_model"]["platform_fee_percent_paid_by_payer_on_top"] == 15, man
+assert man["pay_model"]["platform_fee_percent_paid_by_payer_on_top"] == 20, man
 passed.append("resources ok — jdawgs://human-hands-manifest serves the "
-              "Human Hands discovery manifest (15% payer-side fee)")
+              "Human Hands discovery manifest (20% payer-side fee)")
 
 proc.stdin.close()
 proc.wait(timeout=5)
